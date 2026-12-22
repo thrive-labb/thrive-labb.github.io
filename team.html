@@ -11,13 +11,43 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <style>
-        /* Additional styles for alumni section */
+        /* ---------- Base fallbacks so colors always work ---------- */
+        :root {
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f5;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #212529;
+            --white: #ffffff;
+            --fern-green: #2d6a4f;
+            --fern-green-light: #e8f5e9;
+            --tiger-orange: #e97a29;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,.16);
+            --space-xs: .25rem;
+            --space-sm: .5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-xxl: 3rem;
+            --transition-fast: .15s ease;
+            --transition-normal: .25s ease;
+            --font-secondary: 'Merriweather', serif;
+        }
+
+        /* ---------- Alumni (unchanged) ---------- */
         .alumni-section {
             margin-top: var(--space-xxl);
             padding-top: var(--space-xl);
             border-top: 3px dashed var(--gray-300);
         }
-        
         .alumni-title {
             font-family: var(--font-secondary);
             font-size: 2rem;
@@ -26,7 +56,6 @@
             text-align: center;
             position: relative;
         }
-        
         .alumni-title::after {
             content: '';
             position: absolute;
@@ -38,14 +67,12 @@
             background-color: var(--gray-400);
             border-radius: 2px;
         }
-        
         .alumni-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: var(--space-lg);
             margin-top: var(--space-lg);
         }
-        
         .alumni-card {
             background-color: var(--gray-50);
             border-radius: var(--radius-lg);
@@ -55,16 +82,14 @@
             display: flex;
             flex-direction: column;
             position: relative;
-            opacity: 0.9;
+            opacity: .9;
             border: 1px solid var(--gray-200);
         }
-        
         .alumni-card:hover {
             transform: translateY(-5px);
             box-shadow: var(--shadow-md);
             opacity: 1;
         }
-        
         .alumni-photo {
             height: 200px;
             background: linear-gradient(135deg, var(--gray-300) 0%, var(--gray-400) 100%);
@@ -75,7 +100,6 @@
             overflow: hidden;
             padding: 15px;
         }
-        
         .alumni-photo img {
             width: 150px;
             height: 150px;
@@ -87,55 +111,47 @@
             transition: transform var(--transition-normal);
             filter: grayscale(30%);
         }
-        
         .alumni-photo img:hover {
             transform: scale(1.05);
             filter: grayscale(0%);
         }
-        
         .alumni-info {
             padding: var(--space-lg);
             flex-grow: 1;
         }
-        
         .alumni-name {
             color: var(--gray-800);
             margin-bottom: var(--space-xs);
             font-size: 1.2rem;
         }
-        
         .alumni-title-role {
             color: var(--gray-600);
             font-weight: 500;
             margin-bottom: var(--space-xs);
-            font-size: 0.95rem;
+            font-size: .95rem;
         }
-        
         .alumni-period {
             color: var(--tiger-orange);
-            font-size: 0.9rem;
+            font-size: .9rem;
             font-weight: 500;
             margin-bottom: var(--space-sm);
             display: inline-block;
-            background-color: rgba(233, 122, 41, 0.1);
-            padding: 0.2rem 0.8rem;
+            background-color: rgba(233,122,41,.1);
+            padding: .2rem .8rem;
             border-radius: var(--radius-md);
         }
-        
         .alumni-bio {
             color: var(--gray-700);
             margin-bottom: var(--space-md);
             line-height: 1.6;
-            font-size: 0.9rem;
+            font-size: .9rem;
         }
-        
         .alumni-links {
             display: flex;
             gap: var(--space-sm);
             margin-top: var(--space-sm);
             flex-wrap: wrap;
         }
-        
         .alumni-link {
             display: inline-flex;
             align-items: center;
@@ -148,17 +164,15 @@
             transition: all var(--transition-fast);
             position: relative;
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: .9rem;
             border: 1px solid var(--gray-300);
         }
-        
         .alumni-link:hover {
             background-color: var(--fern-green);
             color: var(--white);
             transform: scale(1.1);
             border-color: var(--fern-green);
         }
-        
         .alumni-link .tooltip {
             position: absolute;
             bottom: 100%;
@@ -166,9 +180,9 @@
             transform: translateX(-50%);
             background-color: var(--gray-800);
             color: var(--white);
-            padding: 0.2rem 0.5rem;
+            padding: .2rem .5rem;
             border-radius: var(--radius-sm);
-            font-size: 0.7rem;
+            font-size: .7rem;
             white-space: nowrap;
             opacity: 0;
             visibility: hidden;
@@ -176,13 +190,12 @@
             margin-bottom: 5px;
             pointer-events: none;
         }
-        
         .alumni-link:hover .tooltip {
             opacity: 1;
             visibility: visible;
         }
 
-        /* New collapsible group styles */
+        /* ---------- Collapsible groups ---------- */
         .team-group {
             margin-bottom: var(--space-xl);
             border: 1px solid var(--gray-200);
@@ -191,7 +204,6 @@
             background-color: var(--white);
             box-shadow: var(--shadow-sm);
         }
-
         .group-header {
             display: flex;
             align-items: center;
@@ -204,43 +216,37 @@
             border: none;
             width: 100%;
             text-align: left;
-            font-family: inherit;
+            font-family: 'Inter', sans-serif;
             font-size: 1.1rem;
             font-weight: 600;
             color: var(--gray-800);
         }
-
         .group-header:hover {
             background-color: var(--gray-200);
         }
-
         .group-header i {
             transition: transform var(--transition-normal);
             color: var(--gray-600);
             font-size: 1.2rem;
         }
-
         .group-header[aria-expanded="true"] i {
             transform: rotate(180deg);
         }
-
         .group-content {
             display: none;
             padding: var(--space-lg);
             background-color: var(--white);
         }
-
         .group-content.active {
             display: block;
         }
-
         .group-content .team-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: var(--space-lg);
         }
 
-        /* Keep original team card styles intact, but ensure they work inside groups */
+        /* ---------- Team cards (inside groups) ---------- */
         .team-card {
             background-color: var(--white);
             border-radius: var(--radius-lg);
@@ -252,22 +258,19 @@
             position: relative;
             border: 1px solid var(--gray-200);
         }
-
         .team-card:hover {
             transform: translateY(-5px);
             box-shadow: var(--shadow-md);
         }
-
         .team-photo {
             height: 200px;
-            background: linear-gradient(135deg, var(--fern-green-light, #e8f5e9) 0%, var(--gray-200) 100%);
+            background: linear-gradient(135deg, var(--fern-green-light) 0%, var(--gray-200) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
             overflow: hidden;
         }
-
         .team-photo img {
             width: 150px;
             height: 150px;
@@ -278,11 +281,9 @@
             box-shadow: var(--shadow-sm);
             transition: transform var(--transition-normal);
         }
-
         .team-photo img:hover {
             transform: scale(1.05);
         }
-
         .photo-placeholder {
             width: 150px;
             height: 150px;
@@ -296,39 +297,34 @@
             border: 3px solid var(--white);
             box-shadow: var(--shadow-sm);
         }
-
         .team-info {
             padding: var(--space-lg);
             flex-grow: 1;
         }
-
         .team-name {
             color: var(--gray-800);
             margin-bottom: var(--space-xs);
             font-size: 1.2rem;
+            font-weight: 700;
         }
-
         .team-title {
             color: var(--fern-green);
-            font-weight: 500;
+            font-weight: 600;
             margin-bottom: var(--space-sm);
-            font-size: 0.95rem;
+            font-size: .95rem;
         }
-
         .team-bio {
             color: var(--gray-700);
             margin-bottom: var(--space-md);
             line-height: 1.6;
-            font-size: 0.9rem;
+            font-size: .9rem;
         }
-
         .team-links {
             display: flex;
             gap: var(--space-sm);
             margin-top: var(--space-sm);
             flex-wrap: wrap;
         }
-
         .team-link {
             display: inline-flex;
             align-items: center;
@@ -341,15 +337,13 @@
             transition: all var(--transition-fast);
             position: relative;
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: .9rem;
         }
-
         .team-link:hover {
             background-color: var(--fern-green);
             color: var(--white);
             transform: scale(1.1);
         }
-
         .team-link .tooltip {
             position: absolute;
             bottom: 100%;
@@ -357,9 +351,9 @@
             transform: translateX(-50%);
             background-color: var(--gray-800);
             color: var(--white);
-            padding: 0.2rem 0.5rem;
+            padding: .2rem .5rem;
             border-radius: var(--radius-sm);
-            font-size: 0.7rem;
+            font-size: .7rem;
             white-space: nowrap;
             opacity: 0;
             visibility: hidden;
@@ -367,13 +361,12 @@
             margin-bottom: 5px;
             pointer-events: none;
         }
-
         .team-link:hover .tooltip {
             opacity: 1;
             visibility: visible;
         }
 
-        /* PI card styling - featured top */
+        /* ---------- PI featured card (centered, readable) ---------- */
         .pi-card-top {
             background-color: var(--white);
             border-radius: var(--radius-lg);
@@ -384,34 +377,81 @@
             flex-direction: column;
             position: relative;
             border: 2px solid var(--fern-green);
-            margin-bottom: var(--space-xl);
+            margin: 0 auto var(--space-xl) auto;
+            max-width: 420px;
+            width: 100%;
+            color: var(--gray-800);
         }
-
         .pi-card-top:hover {
             transform: translateY(-5px);
             box-shadow: var(--shadow-lg);
         }
-
         .pi-card-top .team-photo {
             height: 220px;
-            background: linear-gradient(135deg, var(--fern-green-light, #e8f5e9) 0%, var(--gray-200) 100%);
+            background: linear-gradient(135deg, var(--fern-green-light) 0%, var(--gray-200) 100%);
         }
-
         .pi-card-top .pi-badge {
             position: absolute;
             top: 12px;
             right: 12px;
             background-color: var(--tiger-orange);
             color: var(--white);
-            padding: 0.3rem 0.9rem;
+            padding: .3rem .9rem;
             border-radius: var(--radius-md);
-            font-size: 0.8rem;
+            font-size: .8rem;
             font-weight: 700;
             z-index: 2;
-            letter-spacing: 0.5px;
+            letter-spacing: .5px;
+        }
+        .pi-card-top .team-info {
+            background-color: var(--white);
+        }
+        .pi-card-top .team-name {
+            color: var(--gray-800) !important;
+        }
+        .pi-card-top .team-title {
+            color: var(--fern-green) !important;
+        }
+        .pi-card-top .team-bio {
+            color: var(--gray-700) !important;
         }
 
-        /* Responsive tweaks */
+        /* ---------- Dark mode overrides for readability ---------- */
+        [data-mode="night"] .team-group,
+        [data-mode="night"] .group-content,
+        [data-mode="night"] .team-card,
+        [data-mode="night"] .pi-card-top,
+        [data-mode="night"] .pi-card-top .team-info {
+            background-color: #1e1e1e;
+            border-color: #333;
+        }
+        [data-mode="night"] .group-header {
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+        }
+        [data-mode="night"] .group-header:hover {
+            background-color: #333;
+        }
+        [data-mode="night"] .team-name,
+        [data-mode="night"] .pi-card-top .team-name {
+            color: #ffffff !important;
+        }
+        [data-mode="night"] .team-bio,
+        [data-mode="night"] .pi-card-top .team-bio {
+            color: #cccccc !important;
+        }
+        [data-mode="night"] .team-title,
+        [data-mode="night"] .pi-card-top .team-title {
+            color: #6ee7b7 !important;
+        }
+        [data-mode="night"] .team-photo {
+            background: linear-gradient(135deg, #2a3a2a 0%, #1e1e1e 100%);
+        }
+        [data-mode="night"] .team-link {
+            background-color: #2a2a2a;
+            color: #ccc;
+        }
+
         @media (max-width: 640px) {
             .group-header {
                 font-size: 1rem;
@@ -422,6 +462,9 @@
             }
             .group-content .team-grid {
                 grid-template-columns: 1fr;
+            }
+            .pi-card-top {
+                max-width: 100%;
             }
         }
     </style>
@@ -434,7 +477,7 @@
             <h2 class="section-title">Our Thriving Team</h2>
             <p class="section-subtitle">We bring together researchers from diverse backgrounds united by a passion for understanding human potential</p>
 
-            <!-- ========== PRINCIPAL INVESTIGATOR (ALWAYS ON TOP) ========== -->
+            <!-- ========== PRINCIPAL INVESTIGATOR ========== -->
             <div class="pi-card-top">
                 <div class="pi-badge">P.I.</div>
                 <div class="team-photo">
@@ -453,7 +496,7 @@
                 </div>
             </div>
 
-            <!-- ========== POST-DOCTORAL RESEARCHERS GROUP ========== -->
+            <!-- ========== POST-DOCTORAL RESEARCHERS ========== -->
             <div class="team-group">
                 <button class="group-header" aria-expanded="false" data-target="postdoc-group">
                     <span><i class="fas fa-microscope" style="margin-right: 10px;"></i>Post-Doctoral Researchers</span>
@@ -461,7 +504,6 @@
                 </button>
                 <div id="postdoc-group" class="group-content">
                     <div class="team-grid">
-                        <!-- Rebecca Harding -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://profiles.sussex.ac.uk/p601480-bex-harding/thumbnail" alt="Rebecca Harding">
@@ -480,7 +522,7 @@
                 </div>
             </div>
 
-            <!-- ========== PhD STUDENTS GROUP ========== -->
+            <!-- ========== PhD STUDENTS ========== -->
             <div class="team-group">
                 <button class="group-header" aria-expanded="false" data-target="phd-group">
                     <span><i class="fas fa-graduation-cap" style="margin-right: 10px;"></i>PhD Students</span>
@@ -488,7 +530,6 @@
                 </button>
                 <div id="phd-group" class="group-content">
                     <div class="team-grid">
-                        <!-- Fatai Olamide Azeez -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://profiles.sussex.ac.uk/p657480-fatai-olamide-azeez/thumbnail" alt="Fatai Olamide Azeez">
@@ -504,7 +545,6 @@
                             </div>
                         </div>
 
-                        <!-- Hai Tran -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://profiles.sussex.ac.uk/p532098-hai-tran/thumbnail" alt="Hai Tran">
@@ -520,7 +560,6 @@
                             </div>
                         </div>
 
-                        <!-- Jess Vazzaz -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://profiles.sussex.ac.uk/p604458-jess-vazzaz/thumbnail" alt="Jess Vazzaz">
@@ -536,7 +575,6 @@
                             </div>
                         </div>
 
-                        <!-- Mahima Das -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/Mahima-Thrive%20Lab.jpg" alt="Mahima Das">
@@ -552,7 +590,6 @@
                             </div>
                         </div>
 
-                        <!-- Wenhao Wan -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <div class="photo-placeholder"><i class="fas fa-user-graduate"></i></div>
@@ -560,14 +597,13 @@
                             <div class="team-info">
                                 <h3 class="team-name">Wenhao Wan</h3>
                                 <p class="team-title">PhD Student & Doctoral Tutor in Psychology</p>
-                                <p class="team-bio">Researching machine learning and emotional suppression in depresion.</p>
+                                <p class="team-bio">Researching machine learning and emotional suppression in depression.</p>
                                 <div class="team-links">
                                     <a href="mailto:ww292@sussex.ac.uk" class="team-link" title="Email"><i class="fas fa-envelope"></i><span class="tooltip">Email</span></a>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Yasmin Lavictoire -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/Yas_Lavictoire.jpeg" alt="Yasmin Lavictoire">
@@ -585,7 +621,7 @@
                 </div>
             </div>
 
-            <!-- ========== MASTERS STUDENTS GROUP ========== -->
+            <!-- ========== MASTERS STUDENTS ========== -->
             <div class="team-group">
                 <button class="group-header" aria-expanded="false" data-target="masters-group">
                     <span><i class="fas fa-user-graduate" style="margin-right: 10px;"></i>Masters Students</span>
@@ -593,7 +629,6 @@
                 </button>
                 <div id="masters-group" class="group-content">
                     <div class="team-grid">
-                        <!-- Andrew Friend -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://github.com/thrive-labb/thrive-labb.github.io/blob/main/assets/af.jpg?raw=true" alt="Andrew Friend">
@@ -611,7 +646,7 @@
                 </div>
             </div>
 
-            <!-- ========== UG STUDENTS GROUP ========== -->
+            <!-- ========== UG STUDENTS ========== -->
             <div class="team-group">
                 <button class="group-header" aria-expanded="false" data-target="ug-group">
                     <span><i class="fas fa-user" style="margin-right: 10px;"></i>Undergraduate (UG) Students</span>
@@ -619,7 +654,6 @@
                 </button>
                 <div id="ug-group" class="group-content">
                     <div class="team-grid">
-                        <!-- Anna Sibson -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/Anna_Sibson.jpg" alt="Anna Sibson">
@@ -627,14 +661,13 @@
                             <div class="team-info">
                                 <h3 class="team-name">Anna Sibson</h3>
                                 <p class="team-title">Junior Research Associate/ Research Project Student</p>
-                                <p class="team-bio">Examining associations between sleep and daily pain exerience in people with chronic pain.</p>
+                                <p class="team-bio">Examining associations between sleep and daily pain experience in people with chronic pain.</p>
                                 <div class="team-links">
                                     <a href="mailto:as2864@sussex.ac.uk" class="team-link" title="Email"><i class="fas fa-envelope"></i><span class="tooltip">Email</span></a>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Eduarda Brizola -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/Eduarda_AMB.jpeg" alt="Eduarda Brizola">
@@ -649,7 +682,6 @@
                             </div>
                         </div>
 
-                        <!-- Elli Brown -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <div class="photo-placeholder"><i class="fas fa-user-graduate"></i></div>
@@ -664,7 +696,6 @@
                             </div>
                         </div>
 
-                        <!-- Ferda Akansu -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/Ferda_Akansu.JPG" alt="Ferda Akansu">
@@ -679,7 +710,6 @@
                             </div>
                         </div>
 
-                        <!-- Iman Sami -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/Iman_Sami.jpg" alt="Iman Sami">
@@ -694,7 +724,6 @@
                             </div>
                         </div>
 
-                        <!-- Lilly Morgan -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/Lilly_Morgan.jpg" alt="Lilly Morgan">
@@ -709,7 +738,6 @@
                             </div>
                         </div>
 
-                        <!-- Tara Hilton -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/Tara_Hilton.jpg" alt="Tara Hilton">
@@ -717,14 +745,13 @@
                             <div class="team-info">
                                 <h3 class="team-name">Tara Hilton</h3>
                                 <p class="team-title">Research Assistant for Clean Slate at Scale</p>
-                                <p class="team-bio">Researching the effectiveness of home-based alcohol detox. Interested in help-seeking behaviours and increasing accecss to care.</p>
+                                <p class="team-bio">Researching the effectiveness of home-based alcohol detox. Interested in help-seeking behaviours and increasing access to care.</p>
                                 <div class="team-links">
                                     <a href="mailto:T.Hilton@sussex.ac.uk" class="team-link" title="Email"><i class="fas fa-envelope"></i><span class="tooltip">Email</span></a>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Tessa Lapelyte -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/Tessa_L.jpg" alt="Tessa Lapelyte">
@@ -739,7 +766,6 @@
                             </div>
                         </div>
 
-                        <!-- Victoria Olivieri-Maalouf -->
                         <div class="team-card">
                             <div class="team-photo">
                                 <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/VictoriaO-M.jpeg" alt="Victoria Olivieri-Maalouf">
@@ -757,13 +783,11 @@
                 </div>
             </div>
 
-            <!-- Alumni Section (unchanged) -->
+            <!-- ========== ALUMNI ========== -->
             <div class="alumni-section">
                 <h3 class="alumni-title">Alumni</h3>
                 <p class="section-subtitle">Former members who have contributed to THRIVE and continue to make an impact</p>
-                
                 <div class="alumni-grid">
-                    <!-- Jessica Rees -->
                     <div class="alumni-card">
                         <div class="alumni-photo">
                             <img src="https://www.qmul.ac.uk/wiph/media/the-wolfson-institute-of-population-health-wiph/images/Jessica-Rees.jpg" alt="Jessica Rees">
@@ -771,14 +795,13 @@
                         <div class="alumni-info">
                             <h4 class="alumni-name">Jessica Rees</h4>
                             <p class="alumni-title-role">Research Fellow</p>
-                            <span class="alumni-period">2021-2024</span>                            
+                            <span class="alumni-period">2021-2024</span>
                             <div class="alumni-links">
-                                <a href="https://www.qmul.ac.uk/wiph/people/profiles/jessica-rees.html" class="alumni-link" target="_blank" title="University Profile"><i class="fas fa-university"></i><span class="tooltip">Profile</span></a>                                
+                                <a href="https://www.qmul.ac.uk/wiph/people/profiles/jessica-rees.html" class="alumni-link" target="_blank" title="University Profile"><i class="fas fa-university"></i><span class="tooltip">Profile</span></a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Kami Abdullayev -->               
                     <div class="alumni-card">
                         <div class="alumni-photo">
                             <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/Kamila-Alumni.jpg" alt="Kami Abdullayev">
@@ -793,7 +816,6 @@
                         </div>
                     </div>
 
-                    <!-- Adwait Vaishnavi -->
                     <div class="alumni-card">
                         <div class="alumni-photo">
                             <img src="https://raw.githubusercontent.com/thrive-labb/thrive-labb.github.io/main/assets/adwait.jpg" alt="Adwait Vaishnavi">
@@ -808,7 +830,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- END of alumni-grid -->
             </div>
 
             <div class="team-note">
@@ -823,17 +844,13 @@
     <script src="js/main.js"></script>
     <script src="js/darkmode.js"></script>
     <script>
-        // Collapsible group functionality
         document.addEventListener('DOMContentLoaded', function() {
             const groupHeaders = document.querySelectorAll('.group-header');
-            
             groupHeaders.forEach(header => {
                 header.addEventListener('click', function() {
                     const targetId = this.getAttribute('data-target');
                     const targetContent = document.getElementById(targetId);
                     const isExpanded = this.getAttribute('aria-expanded') === 'true';
-                    
-                    // Toggle this group
                     this.setAttribute('aria-expanded', !isExpanded);
                     targetContent.classList.toggle('active');
                 });
